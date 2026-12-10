@@ -31,7 +31,15 @@ import {
   getAddress,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  type Mock,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import type { ERC8183Client } from "../src/erc8183/client.js";
 import {
   ERC8183JobOps,
@@ -514,7 +522,10 @@ describe("ERC8183JobOps.verifyJob", () => {
         currency: getAddress(`0x${"44".repeat(20)}`),
         terms: { deliverables: "summary", quality_standards: "accurate" },
       });
-      expect((await client.getJob()).description).toBe(description);
+      const chainJob = await (
+        client.getJob as Mock<() => Promise<{ description: string }>>
+      )();
+      expect(chainJob.description).toBe(description);
     },
   );
 

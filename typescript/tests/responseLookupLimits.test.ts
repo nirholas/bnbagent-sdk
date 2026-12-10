@@ -65,7 +65,7 @@ async function setup(
     status,
   });
   const policy = new PolicyClient(rpc.client, ME);
-  const client = Object.assign(
+  const client: ERC8183Client = Object.assign(
     Object.create(ERC8183Client.prototype) as ERC8183Client,
     {
       client: rpc.client,

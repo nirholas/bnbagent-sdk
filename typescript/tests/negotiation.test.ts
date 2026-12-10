@@ -15,7 +15,15 @@
  */
 
 import { getAddress, keccak256, toBytes } from "viem";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  type MockInstance,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { canonicalJson } from "../src/core/canonicalJson.js";
 import {
   DescriptionTooLongError,
@@ -1019,7 +1027,7 @@ describe("ChainBindingRoundtrip", () => {
 });
 
 describe("SigningFailureLogging", () => {
-  let errorSpy: ReturnType<typeof vi.spyOn>;
+  let errorSpy: MockInstance<typeof console.error>;
 
   beforeEach(() => {
     errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});

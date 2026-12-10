@@ -83,9 +83,14 @@ const WALLET_ADDRESS = getAddress(`0x${"99".repeat(20)}`);
 
 const { createPublicClientForMock, PaymasterMock } = vi.hoisted(() => ({
   createPublicClientForMock: vi.fn(),
-  PaymasterMock: vi.fn().mockImplementation((paymasterUrl: string) => ({
-    paymasterUrl,
-  })),
+  // vitest 4 only lets a mock be called with `new` when its implementation
+  // is a `function` or `class`, so an arrow function is not an option here.
+  PaymasterMock: vi.fn().mockImplementation(
+    // biome-ignore lint/complexity/useArrowFunction: needs to be constructable
+    function (paymasterUrl: string) {
+      return { paymasterUrl };
+    },
+  ),
 }));
 
 vi.mock("../src/core/clients.js", async (importOriginal) => {

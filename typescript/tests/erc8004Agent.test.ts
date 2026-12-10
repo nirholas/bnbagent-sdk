@@ -44,7 +44,12 @@ const {
     setMetadata: vi.fn(),
     setAgentUri: vi.fn(),
   };
-  const ContractInterfaceMock = vi.fn().mockImplementation(() => mockContract);
+  // vitest 4 only lets a mock be called with `new` when its implementation
+  // is a `function` or `class`, so an arrow function is not an option here.
+  // biome-ignore lint/complexity/useArrowFunction: needs to be constructable
+  const ContractInterfaceMock = vi.fn().mockImplementation(function () {
+    return mockContract;
+  });
   const fakeClient = { getChainId: vi.fn().mockResolvedValue(97) };
   const createPublicClientMock = vi.fn().mockReturnValue(fakeClient);
   const httpRequestMock = vi.fn();
@@ -145,7 +150,12 @@ function resetMockContractDefaults() {
 beforeEach(() => {
   resetMockContractDefaults();
   fakeClient.getChainId.mockReset().mockResolvedValue(97);
-  ContractInterfaceMock.mockClear().mockImplementation(() => mockContract);
+  ContractInterfaceMock.mockClear().mockImplementation(
+    // biome-ignore lint/complexity/useArrowFunction: needs to be constructable
+    function () {
+      return mockContract;
+    },
+  );
   createPublicClientMock.mockClear().mockReturnValue(fakeClient);
   httpRequestMock.mockClear();
   httpsRequestMock.mockClear();
